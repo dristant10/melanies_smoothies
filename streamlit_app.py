@@ -32,8 +32,9 @@ if ingredients_list:
 
     for fruit_chosen in ingredients_list:
         ingredients_string += fruit_chosen + ' '
+        st.subheader(fruit_chosen + ' Nutrition Information')
         fruityvice_url = "https://my.smoothiefroot.com/api/fruit/watermelon"
-        smoothiefroot_response = requests.get(fruityvice_url.strip().strip("'\""))  
+        smoothiefroot_response = requests.get(fruityvice_url.strip().strip("'\"") + fruit_chosen)  
         st_df = st.dataframe(data=smoothiefroot_response.json(), use_container_width=True)
 
     st.write(ingredients_string)
