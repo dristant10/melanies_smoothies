@@ -1,5 +1,6 @@
 # Import python packages
 import streamlit as st
+import requests  
 from snowflake.snowpark.functions import col
 
 
@@ -31,6 +32,10 @@ if ingredients_list:
 
     for fruit_chosen in ingredients_list:
         ingredients_string += fruit_chosen + ' '
+        fruityvice_url = "https://my.smoothiefroot.com/api/fruit/watermelon"
+        smoothiefroot_response = requests.get(fruityvice_url.strip().strip("'\""))
+      
+      st_df = st.dataframe(data=smoothiefroot_response.json(), use_container_width=True)
 
     st.write(ingredients_string)
 
@@ -50,12 +55,4 @@ if ingredients_list:
 
 # st.write(my_insert_stmt)
 
-import requests  
 
-fruityvice_url = "https://my.smoothiefroot.com/api/fruit/watermelon"
-
-smoothiefroot_response = requests.get(fruityvice_url.strip().strip("'\""))
-
-#smoothiefroot_response = requests.get("[https://my.smoothiefroot.com/api/fruit/watermelon](https://my.smoothiefroot.com/api/fruit/watermelon)")  
-#st.text(smoothiefroot_response.json())
-st_df = st.dataframe(data=smoothiefroot_response.json(), use_container_width=True)
